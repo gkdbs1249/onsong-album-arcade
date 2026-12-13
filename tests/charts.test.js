@@ -1,0 +1,10 @@
+const assert=require('assert');
+const charts=require('../charts.js');
+assert.ok(charts.track3.length>=140&&charts.track3.length<=180);
+assert.ok(charts.track3.every(n=>n.time>=1.75&&n.time<62.4&&n.lane>=0&&n.lane<4));
+assert.ok(charts.track5.length>=60);
+assert.ok(charts.track5.every(o=>o.time>=1.6&&o.time<42&&[0,1].includes(o.ring)&&['note','hazard'].includes(o.type)));
+assert.ok(charts.track5.some(o=>o.type==='hazard'));
+assert.ok(charts.track4Path.length>=160);
+assert.ok(charts.track4Path.every((p,i)=>p.time>=0&&p.time<=42.3&&p.y>=.2&&p.y<=.82&&(i===0||p.time>charts.track4Path[i-1].time)));
+console.log('chart tests passed');

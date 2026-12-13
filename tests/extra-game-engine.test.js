@@ -1,0 +1,38 @@
+const assert=require('assert');
+const Extra=require('../extra-game-engine.js');
+assert.deepEqual(Extra.spiralPoint(0,100,100,80),{x:100,y:100});
+const end=Extra.spiralPoint(1,100,100,80);assert.ok(Math.abs(end.x-180)<.001&&Math.abs(end.y-100)<.001);
+assert.deepEqual(Extra.leafOutcome('sun'),{score:100,life:0,label:'햇빛 +100'});
+assert.deepEqual(Extra.leafOutcome('flower'),{score:150,life:0,label:'꽃 +150'});
+assert.deepEqual(Extra.leafOutcome('rain'),{score:0,life:-1,label:'빗방울'});
+assert.equal(Extra.traceScore(50,100),50000);
+assert.equal(Extra.ringMazeHit(150,100,100,100,[50],[0],8,.3),false);
+assert.equal(Extra.ringMazeHit(50,100,100,100,[50],[0],8,.3),true);
+assert.deepEqual(Extra.trackpadMove(100,100,20,-10,{minX:10,maxX:190,minY:10,maxY:190},1.5),{x:130,y:85});
+assert.deepEqual(Extra.trackpadMove(180,20,20,-20,{minX:10,maxX:190,minY:10,maxY:190},1.5),{x:190,y:10});
+assert.equal(Extra.remainingTimeBonus(16.2,32.4,50000),25000);
+assert.equal(Extra.remainingTimeBonus(40,32.4,50000),50000);
+assert.equal(Extra.remainingTimeBonus(0,32.4,50000),0);
+let randomSeed=12345;const rng=()=>((randomSeed=(randomSeed*1664525+1013904223)>>>0)/4294967296);
+const falling=Extra.buildLeafObjects(120,1.5,.24,rng);
+assert.equal(falling.length,120);
+assert.ok(falling.every((o,i)=>o.time===1.5+i*.24&&o.x>=.08&&o.x<=.92&&['sun','flower','rain','branch'].includes(o.type)));
+assert.ok(new Set(falling.map(o=>o.x.toFixed(4))).size>100);
+for(let i=1;i<falling.length;i++){
+  assert.ok(Math.abs(falling[i].x-falling[i-1].x)>=.1);
+  if(['sun','flower'].includes(falling[i].type)&&['sun','flower'].includes(falling[i-1].type))assert.ok(Math.abs(falling[i].x-falling[i-1].x)>=.22);
+}
+const fog=Extra.createFogGrid(10,10);
+assert.equal(fog.length,100);
+assert.equal(Extra.revealFog(fog,10,10,.5,.5,1.6),9);
+assert.equal(Extra.revealFog(fog,10,10,.5,.5,1.6),0);
+assert.equal(Extra.fogRevealRatio(fog,10,10,{x:.4,y:.4,w:.3,h:.3}),1);
+assert.ok(Extra.revealFog(fog,10,10,0,0,2)>0);
+assert.equal(Extra.voiceTargetAt([{time:0,y:.2},{time:1,y:.8}],.5),.5);
+assert.equal(Extra.voiceTargetAt([{time:0,y:.2},{time:1,y:.8}],2),.8);
+assert.equal(Extra.voiceScore(500,1000),50000);
+const rising=Extra.voiceStep(.5,0,true,.1);assert.ok(rising.y<.5&&rising.velocity<0);
+const fallingVoice=Extra.voiceStep(.5,0,false,.1);assert.ok(fallingVoice.y>.5&&fallingVoice.velocity>0);
+assert.deepEqual(Extra.memorySequence(2,3),[2,3]);
+assert.deepEqual(Extra.memorySequence(4,5),[0,1,2,3]);
+console.log('extra game engine tests passed');
