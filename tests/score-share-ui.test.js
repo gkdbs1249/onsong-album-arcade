@@ -1,0 +1,14 @@
+const fs=require('fs'),assert=require('assert'),path=require('path');
+const root=path.join(__dirname,'..');
+const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+assert.ok(html.includes('id="shareRecord"'));
+assert.ok(html.includes('기록 공유하기'));
+assert.ok(html.includes('score-share-core.js?v=20261214-09'));
+assert.ok(html.includes('score-share.js?v=20261214-09'));
+const runtime=fs.readFileSync(path.join(root,'score-share.js'),'utf8');
+assert.ok(runtime.includes('canvas.width=1080'));
+assert.ok(runtime.includes('canvas.height=1920'));
+assert.ok(runtime.includes('navigator.canShare'));
+assert.ok(runtime.includes("new File([blob]"));
+assert.ok(!runtime.includes('나도 온송 아케이드에 놀러가기'));
+console.log('score share UI tests passed');

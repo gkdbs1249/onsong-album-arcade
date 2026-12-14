@@ -1,0 +1,10 @@
+const assert=require('assert');
+const S=require('../score-share-core.js');
+const scores={'1':92000,'2':78500,'3':86000,'4':82000,'5':90000};
+assert.deepStrictEqual(S.shareValues(scores),[92000,78500,86000,82000,90000]);
+assert.strictEqual(S.shareTotal(scores),428500);
+assert.strictEqual(S.rankForPlayer([{nickname:'A',total:450000},{nickname:'EVERGREEN',total:428500}], 'EVERGREEN',428500),2);
+assert.strictEqual(S.rankForPlayer([{nickname:'A',total:450000}], 'EVERGREEN',428500),null);
+assert.strictEqual(S.rankLabel(3),'3위');
+assert.strictEqual(S.rankLabel(null),'100위 밖');
+console.log('score share core tests passed');
