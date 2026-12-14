@@ -1,7 +1,7 @@
 ((root,factory)=>{const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.AlbumExtraEngine=api;})(typeof globalThis!=='undefined'?globalThis:this,()=>{
 'use strict';
 function spiralPoint(progress,cx,cy,maxRadius){const p=Math.max(0,Math.min(1,Number(progress)||0)),angle=p*Math.PI*8,r=maxRadius*p;return{x:cx+Math.cos(angle)*r,y:cy+Math.sin(angle)*r};}
-function leafOutcome(type){if(type==='sun')return{score:100,life:0,label:'햇빛 +100'};if(type==='flower')return{score:150,life:0,label:'꽃 +150'};return{score:0,life:-1,label:type==='branch'?'나뭇가지':'빗방울'};}
+function leafOutcome(type){if(type==='sun')return{score:100,life:0,label:'햇빛 +100'};if(type==='flower')return{score:150,life:0,label:'꽃 +150'};if(type==='branch')return{score:-150,life:-1,label:'나뭇가지 -150'};return{score:-100,life:-1,label:'빗방울 -100'};}
 function traceScore(success,total){return total>0?Math.max(0,Math.min(100000,Math.round(success/total*100000))):0;}
 function ringMazeHit(x,y,cx,cy,radii,gaps,lineWidth=8,gapHalfWidth=.3){const dx=x-cx,dy=y-cy,distance=Math.hypot(dx,dy),angle=Math.atan2(dy,dx);return radii.some((radius,i)=>{if(Math.abs(distance-radius)>lineWidth/2)return false;const gap=gaps[i]||0,diff=Math.abs(Math.atan2(Math.sin(angle-gap),Math.cos(angle-gap)));return diff>gapHalfWidth;});}
 function trackpadMove(x,y,dx,dy,bounds,sensitivity=1){return{x:Math.max(bounds.minX,Math.min(bounds.maxX,x+dx*sensitivity)),y:Math.max(bounds.minY,Math.min(bounds.maxY,y+dy*sensitivity))};}
