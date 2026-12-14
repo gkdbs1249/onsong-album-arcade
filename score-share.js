@@ -23,9 +23,9 @@ async function createImage(state){
  box(ctx,198,300,684,684,28,PAPER,INK,7,true);ctx.drawImage(cover,230,332,620,620);
  ctx.fillStyle='#d8c89c';ctx.beginPath();ctx.moveTo(425,278);ctx.lineTo(655,286);ctx.lineTo(650,318);ctx.lineTo(420,311);ctx.closePath();ctx.fill();
  box(ctx,92,1018,880,270,28,PAPER,INK,7,true);
- text(ctx,state.nickname||'PLAYER',145,1068,46);text(ctx,'나의 앨범 기록',145,1120,25,'400','left','#6d5847','Gowun Dodum');
+ text(ctx,state.nickname||'PLAYER',145,1091,46);text(ctx,'나의 앨범 기록',145,1143,25,'400','left','#6d5847','Gowun Dodum');
  ctx.beginPath();ctx.arc(850,1115,70,0,Math.PI*2);ctx.fillStyle='#d4ad69';ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=6;ctx.stroke();text(ctx,Core.rankLabel(state.rank),850,1115,state.rank?43:27,'700','center');
- text(ctx,Number(state.total).toLocaleString(),145,1180,96);text(ctx,'TOTAL SCORE',850,1225,19,'700','center','#6d5847','Gowun Dodum');
+ text(ctx,Number(state.total).toLocaleString(),145,1203,96);text(ctx,'TOTAL SCORE',850,1225,19,'700','center','#6d5847','Gowun Dodum');
  const positions=[[92,1325],[554,1325],[92,1457],[554,1457],[323,1589]];
  state.scores.forEach((score,index)=>{const [x,y]=positions[index];box(ctx,x,y,434,110,18,COLORS[index],INK,5,true);fit(ctx,icons[index],x+13,y+16,78,78);text(ctx,`TRACK 0${index+1}`,x+102,y+28,18,'700','left','#6d5847');text(ctx,TRACKS[index],x+102,y+62,TRACKS[index].length>9?24:28);text(ctx,Number(score).toLocaleString(),x+410,y+62,32,'700','right')});
  text(ctx,'온송 〈저 소나무〉 5 TRACK ARCADE',540,1780,31,'700','center','#f4ebd8');text(ctx,'evergreen-onsong.surge.sh',540,1835,25,'400','center','#f4ebd8','Gowun Dodum');
