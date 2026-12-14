@@ -6,4 +6,8 @@ for(const fake of ['소나무그늘','그냥있자','온송이','추억수집가
 assert.ok(html.includes('id="leaderboardRows"'));
 assert.ok(html.includes('id="registerScore"'));
 assert.ok(html.includes('id="nicknameInput"'));
+const leaderboardJs=fs.readFileSync(require('path').join(__dirname,'..','leaderboard.js'),'utf8');
+assert.ok(leaderboardJs.includes("className='leader-toggle'"));
+assert.ok(leaderboardJs.includes('전체 순위 보기'));
+assert.ok(leaderboardJs.includes('순위 접기'));
 console.log('leaderboard UI tests passed');

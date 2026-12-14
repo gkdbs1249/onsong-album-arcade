@@ -7,4 +7,8 @@ assert.equal(L.canUpdate({1:10,2:20,3:30,4:40,5:50},149),true);
 assert.equal(L.canUpdate({1:10,2:20,3:30,4:40,5:50},150),false);
 assert.equal(L.nickname('  소나무  '),'소나무');
 assert.equal(L.nickname('123456789012345'),'123456789012');
+const rows=[1,2,3,4,5].map(total=>({total}));
+assert.deepEqual(L.visibleRows(rows,false),rows.slice(0,3));
+assert.deepEqual(L.visibleRows(rows,true),rows);
+assert.deepEqual(L.visibleRows(rows.slice(0,2),false),rows.slice(0,2));
 console.log('leaderboard core tests passed');
