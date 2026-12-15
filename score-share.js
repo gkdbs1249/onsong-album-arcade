@@ -23,7 +23,7 @@ async function createImage(state){
  box(ctx,198,300,684,684,28,PAPER,INK,7,true);ctx.drawImage(cover,230,332,620,620);
  ctx.fillStyle='#d8c89c';ctx.beginPath();ctx.moveTo(425,278);ctx.lineTo(655,286);ctx.lineTo(650,318);ctx.lineTo(420,311);ctx.closePath();ctx.fill();
  box(ctx,92,1018,880,270,28,PAPER,INK,7,true);
- text(ctx,state.nickname||'PLAYER',145,1091,46);text(ctx,'나의 앨범 기록',145,1143,25,'400','left','#6d5847','Gowun Dodum');
+ text(ctx,state.nickname||'PLAYER',145,1091,46);text(ctx,state.personal===false?'앨범 기록':'나의 앨범 기록',145,1143,25,'400','left','#6d5847','Gowun Dodum');
  ctx.beginPath();ctx.arc(850,1115,70,0,Math.PI*2);ctx.fillStyle='#d4ad69';ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=6;ctx.stroke();text(ctx,Core.rankLabel(state.rank),850,1115,state.rank?43:27,'700','center');
  text(ctx,Number(state.total).toLocaleString(),145,1203,96);text(ctx,'TOTAL SCORE',850,1225,19,'700','center','#6d5847','Gowun Dodum');
  const positions=[[92,1325],[554,1325],[92,1457],[554,1457],[323,1589]];
@@ -32,8 +32,9 @@ async function createImage(state){
  return canvas
 }
 function blobFrom(canvas){return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('image export failed')),'image/png'))}
-async function share(){const button=document.querySelector('#shareRecord'),state=window.AlbumLeaderboard&&window.AlbumLeaderboard.getShareState();if(!state||!state.ready){notify('기록을 먼저 등록해주세요.');return}const previous=button.textContent;button.disabled=true;button.textContent='이미지 만드는 중…';try{const canvas=await createImage(state),blob=await blobFrom(canvas),file=new File([blob],'onsong-evergreen-record.png',{type:'image/png'});if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'온송 〈저 소나무〉 나의 기록'});notify('공유 이미지를 만들었어요!')}else{const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=file.name;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);notify('공유 이미지를 저장했어요!')}}catch(error){if(error&&error.name!=='AbortError')notify('공유 이미지를 만들지 못했어요. 다시 시도해주세요.')}finally{button.textContent=previous;refresh()}}
+async function shareState(state,button=null){if(!state||!state.ready){notify('공유할 기록을 불러오지 못했어요.');return}const ownButton=button&&button.id==='shareRecord',previous=button&&button.textContent;if(button){button.disabled=true;button.setAttribute('aria-busy','true')}if(ownButton)button.textContent='이미지 만드는 중…';try{const canvas=await createImage(state),blob=await blobFrom(canvas),file=new File([blob],'onsong-evergreen-record.png',{type:'image/png'}),title=state.personal===false?'온송 〈저 소나무〉 앨범 기록':'온송 〈저 소나무〉 나의 기록';if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title});notify('공유 이미지를 만들었어요!')}else{const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=file.name;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);notify('공유 이미지를 저장했어요!')}}catch(error){if(error&&error.name!=='AbortError')notify('공유 이미지를 만들지 못했어요. 다시 시도해주세요.')}finally{if(button){button.disabled=false;button.removeAttribute('aria-busy');if(previous!==null)button.textContent=previous}refresh()}}
+async function share(){const button=document.querySelector('#shareRecord'),state=window.AlbumLeaderboard&&window.AlbumLeaderboard.getShareState();if(!state||!state.ready){notify('기록을 먼저 등록해주세요.');return}return shareState(state,button)}
 function refresh(){const button=document.querySelector('#shareRecord');if(!button)return;const state=window.AlbumLeaderboard&&window.AlbumLeaderboard.getShareState();button.disabled=!(state&&state.ready);button.textContent=state&&state.ready?'기록 공유하기':'기록 등록 후 공유'}
 function init(){const button=document.querySelector('#shareRecord');if(!button)return;button.addEventListener('click',share);refresh()}
-window.AlbumScoreShare={createImage,share,refresh,init};init();
+window.AlbumScoreShare={createImage,share,shareState,refresh,init};init();
 })();

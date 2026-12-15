@@ -11,4 +11,6 @@ const rows=[1,2,3,4,5].map(total=>({total}));
 assert.deepEqual(L.visibleRows(rows,false),rows.slice(0,3));
 assert.deepEqual(L.visibleRows(rows,true),rows);
 assert.deepEqual(L.visibleRows(rows.slice(0,2),false),rows.slice(0,2));
+assert.deepEqual(L.rowScores({track1:11,track2:22,track3:33,track4:44,track5:55}),[11,22,33,44,55]);
+assert.equal(L.rowScores({track1:11,track2:22,track3:33,track4:44}),null);
 console.log('leaderboard core tests passed');

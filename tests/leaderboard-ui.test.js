@@ -10,4 +10,7 @@ const leaderboardJs=fs.readFileSync(require('path').join(__dirname,'..','leaderb
 assert.ok(leaderboardJs.includes("className='leader-toggle'"));
 assert.ok(leaderboardJs.includes('전체 순위 보기'));
 assert.ok(leaderboardJs.includes('순위 접기'));
+assert.ok(leaderboardJs.includes("className='leader-name'"));
+assert.ok(leaderboardJs.includes('AlbumScoreShare.shareState'));
+assert.ok(leaderboardJs.includes('C.rowScores(row)'));
 console.log('leaderboard UI tests passed');
