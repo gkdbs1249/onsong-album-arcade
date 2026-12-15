@@ -13,4 +13,6 @@ assert.ok(leaderboardJs.includes('순위 접기'));
 assert.ok(leaderboardJs.includes("className='leader-name'"));
 assert.ok(leaderboardJs.includes('AlbumScoreShare.shareState'));
 assert.ok(leaderboardJs.includes('C.rowScores(row)'));
+assert.ok(html.includes('5개 게임을 완료하면 종합 점수를 등록할 수 있어요.<br>닉네임을 눌러 기록을 공유할 수 있어요.'));
+assert.ok(!leaderboardJs.includes('닉네임을 눌러 기록 공유'));
 console.log('leaderboard UI tests passed');
